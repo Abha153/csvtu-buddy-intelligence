@@ -1,0 +1,63 @@
+# Local development stack: Postgres + FastAPI backend.
+#
+# The frontend is intentionally NOT containerized here — run it with
+# `npm run dev` for fast hot-reload (see README). If you want to
+# containerize the frontend too (e.g. to test a production build locally),
+# see the commented-out `frontend` service at the bottom.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-csvtu_buddy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-csvtu_buddy}
+      POSTGRES_DB: ${POSTGRES_DB:-csvtu_buddy}
+    ports:
+      - "5432:5432"
+    volumes:
+      - csvtu_buddy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U csvtu_buddy"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      ENV: ${ENV:-development}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://csvtu_buddy:csvtu_buddy@db:5432/csvtu_buddy}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-dev-secret-change-in-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  csvtu_buddy_pgdata:
+
+# --- Optional: containerized frontend (production build preview) ---------
+#  frontend:
+#    build:
+#      context: ./frontend
+#    ports:
+#      - "4173:4173"
+#    environment:
+#      VITE_API_URL: http://localhost:8000
+#      VITE_WS_URL: ws://localhost:8000
+#    depends_on:
+#      - backend

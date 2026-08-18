@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Design tokens — CSVTU Buddy
+   A cobalt/ink academic palette (deliberately not the generic
+   cream+terracotta or near-black+neon AI-tool defaults), paired with a
+   warm gold accent reserved for "priority / coach" moments, and clear
+   semantic risk colors used consistently across Attendance & Risk.
+   ------------------------------------------------------------------- */
+@theme {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #10131c;
+  --color-ink-soft: #3a4051;
+  --color-muted: #6b7280;
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-border: #e3e7ef;
+
+  --color-brand-50: #eef1fe;
+  --color-brand-100: #dbe1fd;
+  --color-brand-400: #5b74e8;
+  --color-brand-500: #3454d1;
+  --color-brand-600: #2a44b0;
+  --color-brand-700: #21368a;
+
+  --color-gold-100: #fbecd2;
+  --color-gold-400: #e8a33d;
+  --color-gold-600: #b97a1f;
+
+  --color-success-100: #dcf5e9;
+  --color-success-500: #1e9e6b;
+  --color-success-700: #147a52;
+
+  --color-warning-100: #fdf0d9;
+  --color-warning-500: #e8a33d;
+  --color-warning-700: #a76c1a;
+
+  --color-danger-100: #fbe2e3;
+  --color-danger-500: #e0454f;
+  --color-danger-700: #a72c34;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
